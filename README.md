@@ -25,9 +25,18 @@
 | ⚡ | API Gateway y microservicios en Go |
 
 ## 🏗️ Arquitectura
-<div align="center">
-<img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgVVtDbGllbnRlXSAtLT4gTltOZ2lueF0KICBOIC0tPiBGW05leHQuanNdCiAgTiAtLT4gR1dbQVBJIEdhdGV3YXkgR29dCiAgR1cgLS0-IE1TW01pY3Jvc2VydmljaW9zIEdvXQogIE1TIC0tPiBEQlsoUG9zdGdyZVNRTCldCiAgTVMgLS0-IFJbKFJlZGlzKV0KICBNUyAtLT4gTVsoTWluSU8pXQogIGNsYXNzRGVmIG4gZmlsbDojMTQ0NzdFLHN0cm9rZTojMkJDMEU0LGNvbG9yOiNmZmYKICBjbGFzcyBEQixGLEdXLE0sTVMsTixSLFUgbg==?type=png&bgColor=!white&width=900" alt="Diagrama de arquitectura de Chakana Glass" width="100%"/>
-</div>
+```mermaid
+flowchart LR
+  U[Cliente] --> N[Nginx]
+  N --> F[Next.js]
+  N --> GW[API Gateway Go]
+  GW --> MS[Microservicios Go]
+  MS --> DB[(PostgreSQL)]
+  MS --> R[(Redis)]
+  MS --> M[(MinIO)]
+  classDef n fill:#14477E,stroke:#2BC0E4,color:#fff
+  class DB,F,GW,M,MS,N,R,U n
+```
 
 > 🔒 El código es privado. Este repositorio solo muestra el proyecto: no contiene código fuente, credenciales ni datos personales.
 
